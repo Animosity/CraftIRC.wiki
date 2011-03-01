@@ -3,6 +3,7 @@
 
 ## config.yml ##
 **The config.yml is the new CraftIRC.settings** and must be located in your server's `plugins/CraftIRC/` directory. The config.yml stores:
+
 * Multiple IRC server settings (bot nickname, nickserv information, server on-connect commands etc)
 * Multiple IRC channel settings (channel on-join commands, channel 'Tag', event relay options, etc)
 * Custom formatting rules (change how chat/emote/join/quit/kick/ban/etc events appear on IRC, and in the game)
