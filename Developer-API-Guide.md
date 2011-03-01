@@ -8,7 +8,7 @@ In your plugin, you'll want to have a class member to store the handle to your u
 
 In your plugin's `onEnable()` method, you should check to see if CraftIRC is even available on your user's server. One way of achieving this is:
 
-`public void onEnable() {
+public void onEnable() {
     Plugin checkplugin = this.getServer().getPluginManager().getPlugin("CraftIRC");
         if (checkplugin == null) {
             log.warning("MyPlugin's cannot be loaded because CraftIRC is not enabled on the server!");
@@ -25,7 +25,8 @@ In your plugin's `onEnable()` method, you should check to see if CraftIRC is eve
                 ex.printStackTrace();
                 log.warning("MyPlugin can't cast plugin handle as CraftIRC plugin!");
                 getServer().getPluginManager().disablePlugin(((org.bukkit.plugin.Plugin) (this)));
-}`
+}
+
 **Tags**: Each server operator can configure CraftIRC to output to as many IRC servers and channels as they like. Addressing each individual channel has been abstracted into the concept of the 'Tag'. Server operators can define the tag of a server (which serves to allow messaging all channels that CraftIRC resides in, on that server), and also the Tag of a channel (which serves to target messages to that single channel). It is good practice to allow your plugin users to define which Tags (preferably channel tags) to associate with your plugin. 
 
 _For example:_ if you are writing a chat plugin which supports multiple in-game chatrooms, you may want to add an IRC chatroom within your plugin to consolidate such conversations. Allow the server operator to designate which channel Tag/s to associate with that chatroom, so that you can route the output of that chat to appropriate Tags. 
