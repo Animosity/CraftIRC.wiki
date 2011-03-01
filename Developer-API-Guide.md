@@ -7,25 +7,26 @@
 In your plugin, you'll want to have a class member to store the handle to your user's instance of CraftIRC: `protected CraftIRC craftircHandle`. Feel free to use a more appropriate access level (private/public/protected) depending on your needs.
 
 In your plugin's `onEnable()` method, you should check to see if CraftIRC is even available on your user's server. One way of achieving this is:
-
-public void onEnable() {
-    Plugin checkplugin = this.getServer().getPluginManager().getPlugin("CraftIRC");
-        if (checkplugin == null) {
-            log.warning("MyPlugin's cannot be loaded because CraftIRC is not enabled on the server!");
-            getServer().getPluginManager().disablePlugin(((org.bukkit.plugin.Plugin) (this)));
-        } else {
-            try {
-                log.info("MyPlugin loading...");
-                // Get handle to CraftIRC, add&register your custom listener
-                craftircHandle = (CraftIRC) checkplugin;
-                MyCraftIRCListener ircListener = new MyCraftIRCListener(craftircHandle);
-                this.getServer().getPluginManager()
-                        .registerEvent(Event.Type.CUSTOM_EVENT, ircListener, Priority.Normal, this);`
-            } catch (ClassCastException ex) {
-                ex.printStackTrace();
-                log.warning("MyPlugin can't cast plugin handle as CraftIRC plugin!");
+    public void onEnable() {
+        Plugin checkplugin = this.getServer().getPluginManager().getPlugin("CraftIRC");
+            if (checkplugin == null) {
+                log.warning("MyPlugin's cannot be loaded because CraftIRC is not enabled on the server!");
                 getServer().getPluginManager().disablePlugin(((org.bukkit.plugin.Plugin) (this)));
-}
+            } else {
+                try {
+                    log.info("MyPlugin loading...");
+                    // Get handle to CraftIRC, add&register your custom listener
+                    craftircHandle = (CraftIRC) checkplugin;
+                    MyCraftIRCListener ircListener = new MyCraftIRCListener(craftircHandle);
+                    this.getServer().getPluginManager()
+                            .registerEvent(Event.Type.CUSTOM_EVENT, ircListener, Priority.Normal, this);`
+                } catch (ClassCastException ex) {
+                    ex.printStackTrace();
+                    log.warning("MyPlugin can't cast plugin handle as CraftIRC plugin!");
+                    getServer().getPluginManager().disablePlugin(((org.bukkit.plugin.Plugin) (this)));
+    }
+
+The above example is for a plugin which is wholly-dependent upon CraftIRC (such as a plugin which adds custom IRC !commands)
 
 **Tags**: Each server operator can configure CraftIRC to output to as many IRC servers and channels as they like. Addressing each individual channel has been abstracted into the concept of the 'Tag'. Server operators can define the tag of a server (which serves to allow messaging all channels that CraftIRC resides in, on that server), and also the Tag of a channel (which serves to target messages to that single channel). It is good practice to allow your plugin users to define which Tags (preferably channel tags) to associate with your plugin. 
 
