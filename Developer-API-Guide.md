@@ -4,7 +4,7 @@
 ## Basic Concepts
 **Getting the CraftIRC instance**: You'll need to add CraftIRC as a buildtime dependency for your plugin, so add the newest CraftIRC 2.0+ jar file to your project. Then, add CraftIRC to your classes' namespace via `import com.ensifera.animosity.craftirc.CraftIRC;`. If you're feeling lazy, you can import all CraftIRC classes with `import com.ensifera.animosity.craftirc.*;`
 
-In your plugin, you'll want to have a class member to store the handle to your user's instance of CraftIRC: `protected CraftIRC craftircHandle`. Feel free to use a more appropriate access level (private/public/protected) depending on your needs.
+In your plugin, you'll want to have a class member to store the handle to your user's instance of CraftIRC: `protected CraftIRC craftircHandle`. Feel free to use a more appropriate access level (private/public/protected) depending on your needs. _You will use this handle to access the CraftIRC API methods._
 
 In your plugin's `onEnable()` method, you should check to see if CraftIRC is even available on your user's server. One way of achieving this is:
     public void onEnable() {
