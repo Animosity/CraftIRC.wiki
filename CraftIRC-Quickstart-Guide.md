@@ -14,6 +14,10 @@
  
  -- Note: Only commands which you have defined in the `console-commands` field can be used this way.
 
+
+* Connect CraftIRC to multiple IRC servers and channels
+
+ -- See this page: [[Multi-server-Support]]
 # In-depth look
 
 ## config.yml ##
