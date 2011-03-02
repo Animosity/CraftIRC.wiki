@@ -7,17 +7,39 @@
 * Customize your events!
 * Start CraftIRC
 
-## Features
+## New Features
 * Console commands from any channel with `admin: true` designated. 
 
- -- Usage: **.c {command}**
- 
- -- Note: Only commands which you have defined in the `console-commands` field can be used this way.
+ > Usage: **.c {command}**
+
+ > Note: Only commands which you have defined in the `console-commands` field can be used this way.
 
 
 * Connect CraftIRC to multiple IRC servers and channels
 
- -- See this page: [[Multi-server-Support]]
+ > See this page: [[Multi-server-Support]]
+
+* Server and channel 'performs'
+
+ > Do IRC commands upon connecting to a server and/or joining a channel
+
+ > Define commands to perform upon IRC server connection in one of your bot configurations' `on-connect`
+
+ > Define commands to perform upon joining a channel in one of your bot's channel configurations' `on-join`
+
+ > Example of server command perform to claim the bot's registered nickname and message user 'MyOwner':
+
+```
+on-connect:
+  - PRIVMSG Nickserv :ghost MyHandle myNickServPassword
+  - PRIVMSG MyOwner :I live again!
+```
+
+
+
+
+
+
 # In-depth look
 
 ## config.yml ##
