@@ -31,8 +31,8 @@
 
 ```
 on-connect:
-  - PRIVMSG Nickserv :ghost MyHandle myNickServPassword
-  - PRIVMSG MyOwner :I live again!
+  - 'PRIVMSG Nickserv :ghost MyHandle myNickServPassword'
+  - 'PRIVMSG MyOwner :I live again!'
 ```
 
 
