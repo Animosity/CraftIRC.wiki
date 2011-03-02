@@ -7,7 +7,12 @@
 * Customize your events!
 * Start CraftIRC
 
+## Features
+* Console commands from any channel with `admin: true` designated. 
 
+ -- Usage: **.c {command}**
+ 
+ -- Note: Only commands which you have defined in the `console-commands` field can be used this way.
 
 # In-depth look
 
