@@ -1,5 +1,15 @@
 # Getting started with CraftIRC 2.x
 **There are many exciting new changes found in CraftIRC 2.x, so let's get started.**
+## Quickstart
+* Download CraftIRC 2.x
+* Copy config.yml to your /plugins/CraftIRC directory
+* Port your CraftIRC.settings (from previous CraftIRC versions) contents to the appropriate fields in config.yml
+* Customize your events!
+* Start CraftIRC
+
+
+
+# In-depth look
 
 ## config.yml ##
 **The config.yml is the new CraftIRC.settings** and must be located in your server's `plugins/CraftIRC/` directory. The config.yml stores:
