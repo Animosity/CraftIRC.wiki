@@ -7,7 +7,7 @@
 * Customize your events!
 * Start CraftIRC
 
-## New Features
+## New Features (incomplete)
 * Console commands from any channel with `admin: true` designated. 
 
  > Usage: **.c {command}**
@@ -41,7 +41,7 @@ on-connect:
 
 
 
-# In-depth look
+# In-depth look (incomplete)
 
 ## config.yml ##
 **The config.yml is the new CraftIRC.settings** and must be located in your server's `plugins/CraftIRC/` directory. The config.yml stores:
