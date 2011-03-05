@@ -1,6 +1,9 @@
 # CraftIRC API
 # New in CraftIRC 2.x is an API for developers to integrate CraftIRC into their existing plugins, and create all-new CraftIRC plugins with ease.
 
+## Savvy? Jump straight into some example code
+[https://github.com/Animosity/CraftIRC/tree/master/com/ensifera/animosity/craftirc/example](https://github.com/Animosity/CraftIRC/tree/master/com/ensifera/animosity/craftirc/example)
+
 ## Basic Concepts
 ### Getting the CraftIRC instance: 
 You'll need to add CraftIRC as a buildtime dependency for your plugin, so add the newest CraftIRC 2.0+ jar file to your project. Then, add CraftIRC to your classes' namespace via `import com.ensifera.animosity.craftirc.CraftIRC;`. If you're feeling lazy, you can import all CraftIRC classes with `import com.ensifera.animosity.craftirc.*;`
