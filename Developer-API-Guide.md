@@ -40,8 +40,12 @@ Each server operator can configure CraftIRC to output to as many IRC servers and
 
 _For example:_ if you are writing a chat plugin which supports multiple in-game chatrooms, you may want to add an IRC chatroom within your plugin to consolidate such conversations. Allow the server operator to designate which channel Tag/s to associate with that chatroom, so that you can route the output of that chat to appropriate Tags. 
 
-You can send a message to a Tag via `craftircHandle.sendMsgToTag(String tag)`
+You can send a message to a Tag via `craftircHandle.sendMsgToTag(String msg, String tag)`
 
+You can format messages sent with sendMsgToTag() by including some of CraftIRC's formatting options detailed in its config.yml. In particular, colors and bolding/underlining and any other codes you can use in the mIRC client
+
+> IRC FORMATTING: %b% %u% %r% %o% %k% %kNUM% (NUM is 0 to 15); Do the same as CTRL+key in mIRC
+> EASY COLORS: Use the names defined in the config.yml colormap: block, such as %blue% %foreground% %yellow% etc.
 
 
 
