@@ -57,7 +57,8 @@ This style of configuration file is how most Bukkit plugins store their settings
 
 Once you've moved your settings to config.yml, you can delete CraftIRC.settings!
 
-Main structure of config.yml :
+Main structure of config.yml:
+```
     settings:
       #Settings block#
     bots:
@@ -68,8 +69,10 @@ Main structure of config.yml :
       - #Color block#
       - #Color block#
       - #...#
+```
 
 Settings block (**global scope** - applies to all bots and channels):
+```
     bind-address: 'lo.ca.l.IP if needed'
     command-prefix: 'character'
     debug: true|false
@@ -84,8 +87,10 @@ Settings block (**global scope** - applies to all bots and channels):
     events:
       #Events block#
     tag: 'tag'
+```
 
 Bot block (**bot** or **server scope** - applies to just one IRC server connection):
+```
     nickname: 'nickname'
     server: 'ip or hostname'
     port: number
@@ -109,13 +114,17 @@ Bot block (**bot** or **server scope** - applies to just one IRC server connecti
       - #Channel block#
       - #Channel block#
       - #...#
+```
 
 Color block (maps Minecraft colors, IRC colors and color names to each other):
+```
     irc: number
     game: '§code'
     name: 'label'
+```
 
 Channel block (**channel scope** - settings for one single IRC channel):
+```
     name: '#channel'
     password: 'key if needed'
     admin: true|false
@@ -125,20 +134,26 @@ Channel block (**channel scope** - settings for one single IRC channel):
     on-join:
       - 'List of'
       - 'IRC commands'
+```
 
 Hold block (millisecond delays before starting to relay events to prevent flood burst):
+```
     chat: number
     joins: number
     quits: number
     kicks: number
     bans: number
+```
 
 Authentication block (Identify to IRC network services):
+```
     method: 'none'|'nickserv'|'gamesurge'|'quakenet'
     username: 'if needed'
     password: 'here'
+```
 
 Formatting block (Templates of the messages output when events are relayed):
+```
     game-to-irc:
       #Game message formatting block#
     irc-to-game:
@@ -147,24 +162,30 @@ Formatting block (Templates of the messages output when events are relayed):
       #IRC message formatting block#
     custom:
       #Custom fields block#
+```
 
 Events block (Fine-grained control of what is relayed):
+```
     game-to-irc:
       #Game events block#
     irc-to-game:
       #IRC events block#
     irc-to-irc:
       #IRC events block#
+```
 
 Game message formatting block:
+```
     chat: 'Variables: %sender% %message%'
     action: 'Variables: %sender% %message%
     joins: 'Variables: %sender%'
     quits: 'Variables: %sender%'
     kicks: 'Variables: %sender% %moderator% %message%'
     bans: 'Variables: %sender% %moderator% %message%'
+```
 
 IRC message formatting block:
+```
     chat: 'Variables: %srcBot% %srcChannel% %sender% %message%'
     action: 'Variables: %srcBot% %srcChannel% %sender% %message%'
     joins: 'Variables: %srcBot% %srcChannel% %sender%'
@@ -172,24 +193,31 @@ IRC message formatting block:
     quits: 'Variables: %srcBot% %srcChannel% %sender% %message%'
     kicks: 'Variables: %srcBot% %srcChannel% %sender% %moderator% %message%'
     nicks: 'Variables: %srcBot% %srcChannel% %sender% %message%'
+```
 
-Custom fields block (Variables will be accessible as %name% from formatting strings):
+Custom fields block (Variables will be accessible as `%name%` from formatting strings):
+```
     name: 'value'
     name2: 'value'
     name3: 'value'
     ...
+```
 Game events block:
+```
     cancelled-chat: true|false   #SPECIAL EVENT: Must be defined in the global scope
     all-chat: true|false
     joins: true|false
     quits: true|false
     kicks: true|false
     bans: true|false
+```
 
 IRC events block:
+```
     all-chat: true|false
     joins: true|false
     parts: true|false
     quits: true|false
     kicks: true|false
     nicks: true|false
+```
