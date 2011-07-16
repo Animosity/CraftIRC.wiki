@@ -11,6 +11,7 @@ You'll need to add CraftIRC as a buildtime dependency for your plugin, so add th
 In your plugin, you'll want to have a class member to store the handle to your user's instance of CraftIRC: `protected CraftIRC craftircHandle`. Feel free to use a more appropriate access level (private/public/protected) depending on your needs. _You will use this handle to access the CraftIRC API methods._
 
 In your plugin's `onEnable()` method, you should check to see if CraftIRC is even available on your user's server. One way of achieving this is:
+
     public void onEnable() {
         Plugin checkplugin = this.getServer().getPluginManager().getPlugin("CraftIRC");
             if (checkplugin == null) {
