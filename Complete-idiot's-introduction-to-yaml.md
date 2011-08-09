@@ -10,9 +10,11 @@ Whenever you see the **#** character anywhere in the file that isn't first enclo
 
 These are all comments:
 
-`#debug: false
+`
+#debug: false
 #Hello there, how are you?
-debug: false # <- The line is read up to this character!`
+debug: false # <- The line is read up to this character!
+`
 
 This is not commented:
 
