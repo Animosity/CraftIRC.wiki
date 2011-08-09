@@ -1,6 +1,8 @@
 YAML is a very simple, text/human-readable annotation format that can be used to store data. It is natively supported by Bukkit and almost every plugin uses it. CraftIRC's configuration file, **config.yml**, uses it; It's important that you do not break the formatting while you are editing it or the plugin won't run.
 
-### Basic principles to remember while working with config.yml:
+Programmers deal with much more complicated stuff without blinking twice, so if you really want to run a server don't be a lazy jackass and make an effort to understand this. It will be useful knowledge for _every_ plugin!
+
+## Basic principles to remember while working with config.yml:
 * Always save using the UTF-8 encoding to minimize the possibility of errors.
 * Never, EVER use the TAB character anywhere in it.
 * Editing with a WYSIWYG text processor, such as Microsoft Word, is not recommended.
@@ -22,7 +24,7 @@ But this is!:
 
     #name: '#changeme'
 
-### Key-value pairs
+## Key-value pairs
 
 YAML keeps data stored as a map containing keys and values associated to those keys. This map is in no particular order, so you can reorder it at will. Each pair is in the format KEY: VALUE. For example:
 
@@ -53,4 +55,10 @@ But this doesn't work:
     from-game:
     chat: '(%sender%) %message%'
     action: '* %sender% %message%'
+
+### Alternative format
+
+YAML supports an alternative syntax to store key-value maps, useful for compressing small maps into a single line. The syntax is: {KEY: VALUE, KEY: VALUE, ...}. The above example would become:
+
+    formatting: {from-game: {chat: '(%sender%) %message%', action: '* %sender% %message%'}}
 
