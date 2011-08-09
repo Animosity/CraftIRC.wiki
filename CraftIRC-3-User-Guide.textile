@@ -8,6 +8,6 @@ To be read in order. If you skip one and come asking for help, **we'll know**.
 [[More about color conversion]]
 [[Advanced formatting reference]]
 [[General settings reference]]
-***
+
 [[Integrating CraftIRC in my plugin]]
 [[Processing IRC commands using my plugin]]
