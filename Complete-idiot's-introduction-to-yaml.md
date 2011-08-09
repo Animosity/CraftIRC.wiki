@@ -23,3 +23,10 @@ This is not commented:
 But this is!:
 
 `#name: '#changeme'`
+
+### Key-value pairs
+
+YAML keeps data stored as a map containing keys and values associated to those keys. This map is in no particular order, so you can reorder it at will. For example:
+
+> minecraft-tag: 'minecraft'
+> cancelled-tag: 'cancelled'
