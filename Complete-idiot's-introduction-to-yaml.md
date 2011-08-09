@@ -89,11 +89,11 @@ Now, remember how you could put key-value maps inside key-value maps? You can do
 
 * Lists inside lists (not currently used in CraftIRC)
 
->    twobytwotable:
->    - - 'a1'
->      - 'a2'
->    - - 'b1'
->      - 'b2'
+    twobytwotable:
+    \- - 'a1'
+    \  - 'a2'
+    \- - 'b1'
+    \  - 'b2'
 
 ### Alternative format
 
