@@ -99,7 +99,7 @@ Now, remember how you could put key-value maps inside key-value maps? You can do
 
 Guess what, there's also a one-line format for lists! It is [ITEM1, ITEM2, ITEM3, ...]. Here's the above example:
 
-    twobytwotable: [['a1', 'a2'], ['b1', 'b2']]
+    twobytwotable: [ ['a1', 'a2'], ['b1', 'b2'] ]
 
 ## Conclusion
 
