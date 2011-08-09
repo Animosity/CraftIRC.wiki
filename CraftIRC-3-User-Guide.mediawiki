@@ -1,0 +1,13 @@
+To be read in order. If you skip one and come asking for help, **we'll know**.
+
+[[Complete idiot's introduction to YAML]]
+[[Introduction to CraftIRC communication - Tags, Endpoints and Paths]]
+[[Setting up IRC bots and channels]]
+[[Events, formatting and establishing paths]]
+[[Filtering messages]]
+[[More about color conversion]]
+[[Advanced formatting reference]]
+[[General settings reference]]
+---
+[[Integrating CraftIRC in my plugin]]
+[[Processing IRC commands using my plugin]]
