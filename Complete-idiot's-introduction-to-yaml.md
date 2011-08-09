@@ -62,3 +62,45 @@ YAML supports an alternative syntax to store key-value maps, useful for compress
 
     formatting: {from-game: {chat: '(%sender%) %message%', action: '* %sender% %message%'}}
 
+## Lists
+
+There is one other data structure from YAML we need to use - The list. Lists are used to store a collection of ordered values. The values are not associated with a key, only with a positional index obtained from the order in which they are specified (item 1, item 2, etc.).
+
+    mylist:
+    - 'item 1'
+    - 'item 2'
+
+Like key-value pairs, list items are defined in the lines below the list key, all with the same amount of spaces prefixing them (at least as many spaces as the parent key). The difference is that they begin with a dash (**-**). Here's another valid list:
+
+    mylist:
+        - 100
+        - 200
+
+Now, remember how you could put key-value maps inside key-value maps? You can do the same with lists. You can have:
+* Maps inside maps (as seen in the previous section)
+* Lists inside maps (as seen immediately above - lists are, by default, inside maps, since they need a key)
+* Maps inside lists
+
+    channels:
+      - name: '#mychannel'
+        password: ''
+      - name: '#myprivatechannel'
+        password: 'mypassword'
+
+* Lists inside lists (not currently used in CraftIRC)
+
+    twobytwotable:
+    - - 'a1'
+      - 'a2'
+    - - 'b1'
+      - 'b2'
+
+### Alternative format
+
+Guess what, there's also a one-line format for lists! It is [ITEM1, ITEM2, ITEM3, ...]. Here's the above example:
+
+    twobytwotable: [['a1', 'a2'], ['b1', 'b2']]
+
+## Conclusion
+
+Now that you're a more knowledgeable person, I hope you can add new items to a list or keep your key-value pairs aligned without making a scene. Everything you see in the CraftIRC config.yml will be either maps or lists of the types described above. You can freely adjust your config file to your taste by swapping to/from the alternative formats, changing the order of the keys in a map and adding/removing comments.
