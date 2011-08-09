@@ -10,23 +10,21 @@ Whenever you see the **#** character anywhere in the file that isn't first enclo
 
 These are all comments:
 
-`#debug: false`
-
-`#Hello there, how are you?`
-
-`debug: false # <- The line is read up to this character!`
+    #debug: false
+    #Hello there, how are you?
+    debug: false # <- The line is read up to this character!
 
 This is not commented:
 
-`name: '#changeme'`
+    name: '#changeme'
 
 But this is!:
 
-`#name: '#changeme'`
+    #name: '#changeme'
 
 ### Key-value pairs
 
 YAML keeps data stored as a map containing keys and values associated to those keys. This map is in no particular order, so you can reorder it at will. For example:
 
-> minecraft-tag: 'minecraft'
-> cancelled-tag: 'cancelled'
+    minecraft-tag: 'minecraft'
+    cancelled-tag: 'cancelled'
