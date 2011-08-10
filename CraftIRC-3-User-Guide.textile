@@ -11,3 +11,5 @@ To be read in order. If you skip one and come asking for help, **we'll know**.
 
 [[Integrating CraftIRC in my plugin]]
 [[Processing IRC commands using my plugin]]
+
+[[Frequently Asked Questions]]
