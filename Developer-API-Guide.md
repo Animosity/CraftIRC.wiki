@@ -1,8 +1,9 @@
 # CraftIRC API
-# New in CraftIRC 2.x is an API for developers to integrate CraftIRC into their existing plugins, and create all-new CraftIRC plugins with ease.
 
-## Savvy? Jump straight into some example code
-[https://github.com/Animosity/CraftIRC/tree/master/com/ensifera/animosity/craftirc/example](https://github.com/Animosity/CraftIRC/tree/master/com/ensifera/animosity/craftirc/example)
+New in CraftIRC 2.x is an API for developers to integrate CraftIRC into their existing plugins, and create all-new CraftIRC plugins with ease.
+
+**Savvy? Jump straight into some example code:**
+https://github.com/Animosity/CraftIRC/tree/master/com/ensifera/animosity/craftirc/example
 
 ## Basic Concepts
 ### Getting the CraftIRC instance: 
@@ -12,24 +13,29 @@ In your plugin, you'll want to have a class member to store the handle to your u
 
 In your plugin's `onEnable()` method, you should check to see if CraftIRC is even available on your user's server. One way of achieving this is:
 
-    public void onEnable() {
-        Plugin checkplugin = this.getServer().getPluginManager().getPlugin("CraftIRC");
-            if (checkplugin == null) {
-                log.warning("MyPlugin's cannot be loaded because CraftIRC is not enabled on the server!");
-                getServer().getPluginManager().disablePlugin(((org.bukkit.plugin.Plugin) (this)));
-            } else {
-                try {
-                    log.info("MyPlugin loading...");
-                    // Get handle to CraftIRC, add&register your custom listener
-                    craftircHandle = (CraftIRC) checkplugin;
-                    MyCraftIRCListener ircListener = new MyCraftIRCListener(craftircHandle);
-                    this.getServer().getPluginManager()
-                            .registerEvent(Event.Type.CUSTOM_EVENT, ircListener, Priority.Normal, this);`
-                } catch (ClassCastException ex) {
-                    ex.printStackTrace();
-                    log.warning("MyPlugin can't cast plugin handle as CraftIRC plugin!");
-                    getServer().getPluginManager().disablePlugin(((org.bukkit.plugin.Plugin) (this)));
+```java
+public void onEnable() {
+    log.info("Loading MyPlugin...");
+    Plugin checkplugin = this.getServer().getPluginManager().getPlugin("CraftIRC");
+    if (checkplugin == null) {
+        log.severe("MyPlugin requires CraftIRC. Please install CraftIRC before using this plugin.");
+        getServer().getPluginManager().disablePlugin(this);
+    } else {
+        try {
+            // Get handle to CraftIRC, add and register your custom listener
+            craftircHandle = (CraftIRC) checkplugin;
+            MyCraftIRCListener ircListener = new MyCraftIRCListener(craftircHandle);
+            this.getServer().getPluginManager()
+                .registerEvent(Event.Type.CUSTOM_EVENT, ircListener, Priority.Normal, this);
+        } catch (ClassCastException ex) {
+            ex.printStackTrace();
+            log.severe("MyPlugin cannot recognize this version of CraftIRC."
+                       + " Make sure you are using a compatible version.");
+            getServer().getPluginManager().disablePlugin(this);
+        }
     }
+}
+```
 
 The above example is for a plugin which is wholly-dependent upon CraftIRC (such as a plugin which adds custom IRC !commands). As such, the above code will only enable the custom plugin if CraftIRC is running on the server. Otherwise, the plugin will be disabled. 
 
@@ -47,7 +53,3 @@ You can format messages sent with sendMsgToTag() by including some of CraftIRC's
 
 * IRC FORMATTING: %b% %u% %r% %o% %k% %kNUM% (NUM is 0 to 15); Do the same as CTRL+key in mIRC
 * EASY COLORS: Use the names defined in the config.yml colormap: block, such as %blue% %foreground% %yellow% etc.
-
-
-
-
