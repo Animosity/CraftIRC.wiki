@@ -177,7 +177,7 @@ Events block (Fine-grained control of what is relayed):
 Game message formatting block:
 ```
     chat: 'Variables: %sender% %message%'
-    action: 'Variables: %sender% %message%
+    action: 'Variables: %sender% %message%'
     joins: 'Variables: %sender%'
     quits: 'Variables: %sender%'
     kicks: 'Variables: %sender% %moderator% %message%'
