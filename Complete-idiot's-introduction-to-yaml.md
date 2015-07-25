@@ -81,11 +81,13 @@ Now, remember how you could put key-value maps inside key-value maps? You can do
 * Lists inside maps (as seen immediately above - lists are, by default, inside maps, since they need a key)
 * Maps inside lists
 
-    channels:
-      - name: '#mychannel'
-        password: ''
-      - name: '#myprivatechannel'
-        password: 'mypassword'
+~~~~
+channels:
+  - name: '#mychannel'
+    password: ''
+  - name: '#myprivatechannel'
+    password: 'mypassword'
+~~~~
 
 * Lists inside lists (not currently used in CraftIRC)
 
