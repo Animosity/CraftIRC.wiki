@@ -1,0 +1,1 @@
+profile::app::tanium::tanium_client::server_names: [prdtaniumzs01.wwt.local]
