@@ -8,7 +8,7 @@ Programmers deal with much more complicated stuff without blinking twice, so if 
 * Editing with a WYSIWYG text processor, such as Microsoft Word, is not recommended.
 * Use a monowidth/monospaced font to view the contents. Examples you may have in your computer: Fixedsys, Lucida Console, Consolas, Monaco, DejaVu Sans Mono, Courier New.
 
-Whenever you see the **#** character anywhere in the file that isn't first enclosed in '' (quotes) or "" (double quotes), it marks the beginning of a **comment**. This means all the text after it, up until the end of the line, is _completely ignored_ and has no effect. You can use this to write notes on the file or temporarily disable one or more options.
+Whenever you see the **#** character anywhere in the file that isn't first enclosed in quotes (`'`) or double quotes (`"`), it marks the beginning of a **comment**. This means all the text after it, up until the end of the line, is _completely ignored_ and has no effect. You can use this to write notes on the file or temporarily disable one or more options.
 
 These are all comments:
 
